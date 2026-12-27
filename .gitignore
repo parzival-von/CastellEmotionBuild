@@ -70,3 +70,7 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Token de Cesium ion: se queda solo en local
+/Assets/CesiumSettings/Resources/CesiumIonServers/
+/Assets/CesiumSettings/Resources/CesiumIonServers.meta
