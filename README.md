@@ -17,7 +17,7 @@ Master's thesis project, Universitat Politècnica de València (2024–2025), by
 
 ## Built with
 
-- Unity 2022.3.20f1 (URP) and C#
+- Unity 2022.3.62f3 (URP) and C#
 - XR Interaction Toolkit 3.1.2, OpenXR and Oculus XR Plugin
 - Meta Quest
 - Wii Balance Board, through WiiBalanceWalker and vJoy
@@ -36,7 +36,7 @@ Master's thesis project, Universitat Politècnica de València (2024–2025), by
 
 ## Running it
 
-1. Clone the repository and open it with Unity 2022.3.20f1.
+1. Clone the repository and open it with Unity 2022.3.62f3.
 2. Open `Assets/Scenes/MainMenu.unity` and press Play with a headset connected to the PC.
 3. To use the Balance Board, pair it with a Windows PC over Bluetooth, then use WiiBalanceWalker to send its data to a vJoy virtual joystick.
 
