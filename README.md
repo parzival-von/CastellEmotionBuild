@@ -1,44 +1,53 @@
-# CastellEmotion 🎮🏰
+# CastellEmotion VR
 
-**CastellEmotion** és una experiència de realitat virtual immersiva que fusiona la tradició dels castells catalans amb tècniques de gestió emocional. Dissenyat com una eina educativa i terapèutica, permet als usuaris viure la construcció d’un castell des de diferents posicions, tot en un entorn segur i interactiu.
+A virtual reality prototype that helps *castellers* (members of Catalan human tower teams) train emotional self-regulation under pressure. It combines a noisy performance-day scene, guided breathing and real-time posture feedback from a Wii Balance Board.
 
-## 🎯 Objectius del projecte
+Master's thesis project, Universitat Politècnica de València (2024–2025), by Asier Martínez Corona.
 
-- Simular l'experiència castellera de manera realista i segura.
-- Desenvolupar eines de gestió emocional en situacions de pressió.
-- Oferir una eina educativa per a escoles, colles castelleres i terapeutes.
-- Democratitzar l'accés a la pràctica castellera a través de la tecnologia.
+**[Watch the gameplay](https://vimeo.com/1102987972)** · **[Watch the promo video](https://vimeo.com/1102987995)** · **[Portfolio](https://asiercorona.es)**
 
-## 🧱 Mòduls principals
+## What it does
 
-- `Explora els teus límits`: simulacions de caigudes, soroll, tensió, ordres i altres desafiaments típics d’una diada castellera.
-- `Assaja`: mode d’entrenament lliure per practicar estructures castelleres en solitari.
-- `Perfil d’usuari`: configuració de colla, posició habitual, alçada i pes per personalitzar la simulació.
+- **Explore your limits: noise.** The user stands in a town square and keeps their balance while layers of crowd and music sound build up.
+- **Posture feedback.** A Wii Balance Board sends weight distribution to Unity, which shows the user's centre of pressure in real time.
+- **Step-off detection.** Stepping off the board triggers a fall sound, a fade to black and a reset to the starting position.
+- **Relaxation mode.** An animated breathing guide with calming phrases.
+- **Training room.** The user can view three tower structures: *pilar*, *torre de dos* and *tres*.
+- **Profile.** Team, nickname and usual position are saved between sessions. The chosen team changes the shirt colour of every character.
 
-## 🛠️ Tecnologies utilitzades
+## Built with
 
-- **Unity** (última versió compatible amb XR Interaction Toolkit)
-- **C#** com a llenguatge de programació.
-- **GitHub** per a control de versions.
-- [Previst] **Arduino** i sensors per a feedback físic i registre biomètric (futur desenvolupament).
+- Unity 2022.3.20f1 (URP) and C#
+- XR Interaction Toolkit 3.1.2, OpenXR and Oculus XR Plugin
+- Meta Quest
+- Wii Balance Board, through WiiBalanceWalker and vJoy
+- Unity Input System
+- Cesium for Unity (experimental scene, not included in the build)
 
-## 📁 Estructura del projecte
-CastellEmotion/
-├── Assets/
-│ ├── Scenes/
-│ ├── Scripts/
-│ ├── Prefabs/
-│ └── Materials/
-├── Packages/
-├── ProjectSettings/
-└── README.md
-📌 Pendents / Backlog
+## Where to look in the code
 
-✅ Implementació bàsica d'escenes i interacció.
-🟨 Desenvolupament de la simulació de caigudes i soroll.
-🟨 Sistemes de feedback emocional i estadístiques post-simulació.
-🟥 Integració amb Arduino i sensors.
+| Path | Contents |
+| --- | --- |
+| `Assets/Scripts/BalanceBoard` | Sensor reading, two-point calibration, step-off detection and feedback |
+| `Assets/Scripts/CoPVisualizer.cs` | Centre of pressure display |
+| `Assets/Scripts/RelaxacioUIController.cs` | Relaxation mode |
+| `Assets/Scripts/CollaSelector.cs` | Team and user profile |
+| `Assets/Scenes` | `MainMenu`, `Soroll` (noise) and `Train` |
 
-## 📬 Contacte
-Asier Martínez Corona
-📧 asiermartinezcorona@gmail.com
+## Running it
+
+1. Clone the repository and open it with Unity 2022.3.20f1.
+2. Open `Assets/Scenes/MainMenu.unity` and press Play with a headset connected to the PC.
+3. To use the Balance Board, pair it with a Windows PC over Bluetooth, then use WiiBalanceWalker to send its data to a vJoy virtual joystick.
+
+The experimental `Explore` scene needs your own Cesium ion token.
+
+## Status
+
+Working prototype. Two people from the *casteller* community gave informal, positive feedback. Formal testing with teams has not been done yet.
+
+Possible next steps are formal user testing, biometric sensors and voice commands.
+
+## Contact
+
+Asier Martínez Corona · [asiercorona.es](https://asiercorona.es) · [LinkedIn](https://www.linkedin.com/in/asiermartinezc)
